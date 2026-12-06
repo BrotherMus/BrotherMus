@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Mus'ab Anas</title>
+  <desc id="d">Unity Game Developer. Founder of Musidev Games, co-founder of Double Scape Studios.</desc>
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#e040fb"/>
+    </linearGradient>
+    <radialGradient id="blobC" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blobM" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e040fb" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#e040fb" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#22d3ee" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" fill-opacity=".28"/>
+    </pattern>
+    <clipPath id="frame">
+      <path d="M24 0H1176L1200 24V296L1176 320H24L0 296V24Z"/>
+    </clipPath>
+  </defs>
+  <style>
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+    .disp { font-family: 'Chakra Petch', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .blob { animation: drift 14s ease-in-out infinite alternate; }
+    .blob2 { animation-duration: 18s; animation-direction: alternate-reverse; }
+    @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(60px, -20px); } }
+    .gridlayer { animation: gridmove 6s linear infinite; }
+    @keyframes gridmove { from { transform: translate(0, 0); } to { transform: translate(-40px, 0); } }
+    .role { opacity: 0; animation: role 16s infinite; }
+    .r2 { animation-delay: 4s; } .r3 { animation-delay: 8s; } .r4 { animation-delay: 12s; }
+    @keyframes role {
+      0% { opacity: 0; transform: translateY(8px); }
+      4%, 22% { opacity: 1; transform: translateY(0); }
+      26%, 100% { opacity: 0; transform: translateY(-8px); }
+    }
+    .caret { animation: blink 1s steps(1) infinite; }
+    .start { animation: blink 1.2s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .glitch { animation: glitch 7s steps(1) infinite; }
+    @keyframes glitch {
+      0%, 93%, 100% { transform: translate(0, 0); opacity: 0; }
+      94% { transform: translate(-4px, 0); opacity: .8; }
+      96% { transform: translate(3px, -1px); opacity: .8; }
+      98% { transform: translate(-2px, 1px); opacity: .6; }
+    }
+    .bar { animation: fill 3s ease-out infinite alternate; transform-origin: 0 0; }
+    @keyframes fill { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .role { opacity: 0; } .r1 { opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="320" fill="#0b1020"/>
+    <g class="gridlayer"><rect x="0" y="0" width="1280" height="320" fill="url(#grid)"/></g>
+    <ellipse class="blob" cx="260" cy="120" rx="320" ry="220" fill="url(#blobC)"/>
+    <ellipse class="blob blob2" cx="980" cy="230" rx="320" ry="220" fill="url(#blobM)"/>
+    <rect width="1200" height="320" fill="url(#scan)"/>
+  </g>
+  <path d="M24 1.5H1176L1198.5 24V296L1176 318.5H24L1.5 296V24Z" fill="none" stroke="url(#edge)" stroke-width="3"/>
+
+  <!-- top HUD -->
+  <text class="mono" x="56" y="58" font-size="15" fill="#22d3ee" letter-spacing="3">PLAYER 1 // KAJANG, MALAYSIA</text>
+  <text class="mono" x="1144" y="58" font-size="15" fill="#e040fb" letter-spacing="3" text-anchor="end">MUSIDEVGAMES.COM</text>
+
+  <!-- name -->
+  <g class="disp" font-size="76" font-weight="800" letter-spacing="6">
+    <text class="glitch" x="56" y="150" fill="#e040fb">MUS'AB ANAS</text>
+    <text class="glitch" x="56" y="150" fill="#22d3ee" style="animation-delay:.08s">MUS'AB ANAS</text>
+    <text x="56" y="150" fill="#e6eeff">MUS'AB ANAS</text>
+  </g>
+  <rect x="56" y="168" width="96" height="4" fill="url(#edge)"/>
+
+  <!-- cycling roles -->
+  <g class="mono" font-size="24" fill="#e6eeff" letter-spacing="2">
+    <text class="role r1" x="56" y="214"><tspan fill="#22d3ee">&gt;</tspan> UNITY GAME DEVELOPER<tspan class="caret" fill="#22d3ee">_</tspan></text>
+    <text class="role r2" x="56" y="214"><tspan fill="#22d3ee">&gt;</tspan> FOUNDER, MUSIDEV GAMES<tspan class="caret" fill="#22d3ee">_</tspan></text>
+    <text class="role r3" x="56" y="214"><tspan fill="#22d3ee">&gt;</tspan> CO-FOUNDER, DOUBLE SCAPE STUDIOS<tspan class="caret" fill="#22d3ee">_</tspan></text>
+    <text class="role r4" x="56" y="214"><tspan fill="#22d3ee">&gt;</tspan> GAMES, WEB APPS &amp; AI-ASSISTED DEV<tspan class="caret" fill="#22d3ee">_</tspan></text>
+  </g>
+
+  <text class="mono start" x="56" y="272" font-size="17" fill="#e040fb" letter-spacing="4">▶ PRESS START</text>
+
+  <!-- player card -->
+  <g transform="translate(820 96)">
+    <path d="M14 0H324V170L310 184H0V14Z" fill="#111a33" fill-opacity=".85" stroke="#22d3ee" stroke-opacity=".5" stroke-width="1.5"/>
+    <g class="mono" font-size="14" letter-spacing="2">
+      <text x="22" y="34" fill="#8aa0c8">CLASS</text>
+      <text x="304" y="34" fill="#e6eeff" text-anchor="end">UNITY DEV</text>
+      <text x="22" y="66" fill="#8aa0c8">EXP</text>
+      <text x="304" y="66" fill="#e6eeff" text-anchor="end">4+ YEARS</text>
+      <text x="22" y="98" fill="#8aa0c8">GUILDS</text>
+      <text x="304" y="98" fill="#e6eeff" text-anchor="end">MUSIDEV / DOUBLE SCAPE</text>
+      <text x="22" y="134" fill="#8aa0c8">POWER</text>
+    </g>
+    <rect x="22" y="146" width="282" height="10" fill="#0b1020" stroke="#22d3ee" stroke-opacity=".35"/>
+    <rect class="bar" x="24" y="148" width="278" height="6" fill="url(#edge)"/>
+  </g>
+</svg>

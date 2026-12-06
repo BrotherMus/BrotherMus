@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="t d">
+  <title id="t">Bug Runner</title>
+  <desc id="d">A small pixel developer runs along, jumping over bugs and collecting coins, while the score counts up.</desc>
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#e040fb"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#131c3a"/>
+    </linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#000" fill-opacity=".25"/>
+    </pattern>
+    <clipPath id="frame"><path d="M20 0H1180L1200 20V220L1180 240H20L0 220V20Z"/></clipPath>
+    <!-- coins vanish once they reach the runner -->
+    <clipPath id="ahead"><rect x="214" y="0" width="1000" height="240"/></clipPath>
+    <clipPath id="d1"><rect x="0" y="-18" width="20" height="24"/></clipPath>
+
+    <!-- the bug: original pixel beetle -->
+    <g id="bug">
+      <rect x="-14" y="-22" width="28" height="18" fill="#e040fb"/>
+      <rect x="-10" y="-28" width="20" height="6" fill="#e040fb"/>
+      <rect x="-1" y="-28" width="2" height="24" fill="#7a1f8c"/>
+      <rect x="-8" y="-34" width="4" height="6" fill="#e040fb"/>
+      <rect x="4" y="-34" width="4" height="6" fill="#e040fb"/>
+      <rect x="-12" y="-18" width="4" height="4" fill="#fff"/>
+      <rect x="-18" y="-6" width="6" height="6" fill="#a21caf"/>
+      <rect x="-3" y="-6" width="6" height="6" fill="#a21caf"/>
+      <rect x="12" y="-6" width="6" height="6" fill="#a21caf"/>
+    </g>
+    <g id="coin">
+      <rect x="-8" y="-12" width="16" height="24" fill="#fbbf24"/>
+      <rect x="-12" y="-8" width="24" height="16" fill="#fbbf24"/>
+      <rect x="-2" y="-6" width="4" height="12" fill="#b45309"/>
+    </g>
+  </defs>
+  <style>
+    .mono { font-family: Consolas, 'Cascadia Mono', 'SFMono-Regular', Menlo, 'Courier New', monospace; }
+    /* one beat = 1.6s: a bug reaches the runner every beat */
+    .world { animation: scroll 1.6s linear infinite; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+    .far { animation: far 12.8s linear infinite; }
+    @keyframes far { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+    .mid { animation: mid 6.4s linear infinite; }
+    @keyframes mid { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+    .jump { animation: jump 1.6s infinite; }
+    @keyframes jump {
+      0% { transform: translateY(-78px); animation-timing-function: cubic-bezier(.45, 0, 1, 1); }
+      20% { transform: translateY(0); }
+      78% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, .55, 1); }
+      100% { transform: translateY(-78px); }
+    }
+    .legA { animation: legs .24s steps(1) infinite; }
+    .legB { animation: legs .24s steps(1) infinite reverse; opacity: 0; }
+    @keyframes legs { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+    .pop { animation: pop 1.6s infinite; opacity: 0; }
+    @keyframes pop {
+      0% { opacity: 1; transform: translateY(0); }
+      30% { opacity: 0; transform: translateY(-26px); }
+      100% { opacity: 0; transform: translateY(-26px); }
+    }
+    /* score: +10 every beat */
+    .tens { animation: digit 16s steps(10, end) infinite; }
+    .hund { animation: digit 160s steps(10, end) infinite; }
+    .thou { animation: digit 1600s steps(10, end) infinite; }
+    @keyframes digit { from { transform: translateY(0); } to { transform: translateY(-240px); } }
+    .blink { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="240" fill="url(#sky)"/>
+
+    <!-- stars -->
+    <g class="far" fill="#e6eeff">
+      <rect x="60" y="40" width="3" height="3" opacity=".7"/><rect x="210" y="84" width="2" height="2" opacity=".5"/>
+      <rect x="350" y="30" width="2" height="2" opacity=".6"/><rect x="480" y="70" width="3" height="3" opacity=".4"/>
+      <rect x="620" y="44" width="2" height="2" opacity=".7"/><rect x="760" y="92" width="2" height="2" opacity=".5"/>
+      <rect x="900" y="36" width="3" height="3" opacity=".6"/><rect x="1050" y="76" width="2" height="2" opacity=".5"/>
+      <rect x="1170" y="50" width="2" height="2" opacity=".6"/><rect x="1300" y="88" width="3" height="3" opacity=".4"/>
+      <rect x="1420" y="34" width="2" height="2" opacity=".7"/><rect x="1560" y="64" width="2" height="2" opacity=".5"/>
+      <rect x="1680" y="42" width="3" height="3" opacity=".6"/><rect x="1790" y="80" width="2" height="2" opacity=".5"/>
+    </g>
+    <!-- moon -->
+    <g transform="translate(880 74)">
+      <rect x="-16" y="-24" width="32" height="48" fill="#e6eeff" opacity=".9"/>
+      <rect x="-24" y="-16" width="48" height="32" fill="#e6eeff" opacity=".9"/>
+      <rect x="-4" y="-10" width="8" height="8" fill="#c7d2ea"/>
+      <rect x="8" y="6" width="6" height="6" fill="#c7d2ea"/>
+    </g>
+    <!-- pixel skyline (repeats every 400px) -->
+    <g class="mid" fill="#1b2650">
+      <path id="city" d="M0 190V150H30V130H60V160H90V120H110V110H130V150H160V140H200V170H230V125H260V145H290V105H320V135H350V155H380V140H400V190Z"/>
+      <use href="#city" x="400"/><use href="#city" x="800"/><use href="#city" x="1200"/>
+    </g>
+
+    <!-- ground -->
+    <rect y="190" width="1200" height="50" fill="#0e1630"/>
+    <rect y="190" width="1200" height="2" fill="url(#edge)"/>
+
+    <!-- moving world: bugs, coins, ground marks -->
+    <g class="world">
+      <g fill="#22d3ee" opacity=".35">
+        <rect x="0" y="206" width="40" height="3"/><rect x="100" y="222" width="24" height="3"/>
+        <rect x="200" y="206" width="40" height="3"/><rect x="300" y="222" width="24" height="3"/>
+        <rect x="400" y="206" width="40" height="3"/><rect x="500" y="222" width="24" height="3"/>
+        <rect x="600" y="206" width="40" height="3"/><rect x="700" y="222" width="24" height="3"/>
+        <rect x="800" y="206" width="40" height="3"/><rect x="900" y="222" width="24" height="3"/>
+        <rect x="1000" y="206" width="40" height="3"/><rect x="1100" y="222" width="24" height="3"/>
+        <rect x="1200" y="206" width="40" height="3"/><rect x="1300" y="222" width="24" height="3"/>
+        <rect x="1400" y="206" width="40" height="3"/><rect x="1500" y="222" width="24" height="3"/>
+      </g>
+      <use href="#bug" x="200" y="190"/>
+      <use href="#bug" x="600" y="190"/>
+      <use href="#bug" x="1000" y="190"/>
+      <use href="#bug" x="1400" y="190"/>
+    </g>
+    <g clip-path="url(#ahead)">
+      <g class="world">
+        <use href="#coin" x="600" y="104"/>
+        <use href="#coin" x="1000" y="104"/>
+        <use href="#coin" x="1400" y="104"/>
+      </g>
+    </g>
+
+    <!-- the runner: original pixel dev with cyan visor -->
+    <g transform="translate(200 190)">
+      <g class="jump">
+        <rect x="-14" y="-62" width="28" height="8" fill="#e040fb"/>
+        <rect x="-14" y="-56" width="34" height="4" fill="#e040fb"/>
+        <rect x="-12" y="-52" width="24" height="18" fill="#f1c9a5"/>
+        <rect x="-2" y="-48" width="14" height="6" fill="#22d3ee"/>
+        <rect x="-14" y="-34" width="28" height="20" fill="#22d3ee"/>
+        <rect x="-4" y="-30" width="8" height="4" fill="#0b1020"/>
+        <rect x="-20" y="-32" width="6" height="12" fill="#22d3ee"/>
+        <rect x="14" y="-32" width="6" height="12" fill="#22d3ee"/>
+        <g class="legA" fill="#e6eeff">
+          <rect x="-12" y="-14" width="8" height="10"/><rect x="-16" y="-4" width="10" height="4"/>
+          <rect x="4" y="-14" width="8" height="6"/><rect x="8" y="-10" width="8" height="4"/>
+        </g>
+        <g class="legB" fill="#e6eeff">
+          <rect x="-12" y="-14" width="8" height="6"/><rect x="-18" y="-10" width="8" height="4"/>
+          <rect x="4" y="-14" width="8" height="10"/><rect x="6" y="-4" width="10" height="4"/>
+        </g>
+      </g>
+      <text class="mono pop" x="-16" y="-152" font-size="18" font-weight="700" fill="#fbbf24">+10</text>
+    </g>
+
+    <rect width="1200" height="240" fill="url(#scan)"/>
+  </g>
+  <path d="M20 1.5H1180L1198.5 20V220L1180 238.5H20L1.5 220V20Z" fill="none" stroke="url(#edge)" stroke-width="3"/>
+
+  <!-- HUD -->
+  <g class="mono" font-size="16" letter-spacing="3">
+    <text x="300" y="44" fill="#22d3ee">BUG RUNNER</text>
+    <text x="300" y="68" fill="#8aa0c8" font-size="13">STAGE 1-1 // MUSIDEV</text>
+    <text x="1012" y="44" fill="#8aa0c8">SCORE</text>
+  </g>
+  <!-- score digits: thousands, hundreds, tens, then a fixed 0 -->
+  <g class="mono" font-size="22" font-weight="700" fill="#e6eeff">
+    <g transform="translate(1092 48)" clip-path="url(#d1)"><g class="thou"><text y="0">0</text><text y="24">1</text><text y="48">2</text><text y="72">3</text><text y="96">4</text><text y="120">5</text><text y="144">6</text><text y="168">7</text><text y="192">8</text><text y="216">9</text></g></g>
+    <g transform="translate(1110 48)" clip-path="url(#d1)"><g class="hund"><text y="0">0</text><text y="24">1</text><text y="48">2</text><text y="72">3</text><text y="96">4</text><text y="120">5</text><text y="144">6</text><text y="168">7</text><text y="192">8</text><text y="216">9</text></g></g>
+    <g transform="translate(1128 48)" clip-path="url(#d1)"><g class="tens"><text y="0">0</text><text y="24">1</text><text y="48">2</text><text y="72">3</text><text y="96">4</text><text y="120">5</text><text y="144">6</text><text y="168">7</text><text y="192">8</text><text y="216">9</text></g></g>
+    <text x="1146" y="48">0</text>
+  </g>
+  <text class="mono blink" x="760" y="44" font-size="14" fill="#e040fb" letter-spacing="3" text-anchor="middle">AUTO-PLAY DEMO</text>
+</svg>
